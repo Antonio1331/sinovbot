@@ -1,0 +1,33 @@
+# Секреты и переменные окружения (токен бота, ID админов)
+.env
+.env.*
+!.env.example
+
+# Локальная база данных SQLite и журналы транзакций
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# Виртуальное окружение Python
+venv/
+.venv/
+env/
+
+# Кэш и скомпилированные файлы Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Настройки редакторов кода (PyCharm, VS Code)
+.idea/
+.vscode/
+*.swp
+
+# Логи и временные файлы ОС
+*.log
+.DS_Store
+Thumbs.db
