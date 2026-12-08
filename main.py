@@ -1,5 +1,7 @@
 import asyncio
 import logging
+import os
+from aiohttp import web
 from aiogram import Bot, Dispatcher
 from aiogram.fsm.storage.memory import MemoryStorage
 
@@ -12,11 +14,28 @@ from stickers import load_stickers
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 
 
+async def health_check(request: web.Request) -> web.Response:
+    return web.Response(text="SINOV 27 is running")
+
+
+async def start_dummy_server() -> None:
+    app = web.Application()
+    app.router.add_get("/", health_check)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    port = int(os.getenv("PORT", 10000))
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
+    logging.info(f"HTTP healthcheck server started on port {port}")
+
+
 async def main() -> None:
     if not config.bot_token:
         raise RuntimeError("BOT_TOKEN не задан в .env")
 
     await init_db()
+    await start_dummy_server()
+
     bot = Bot(token=config.bot_token)
     await load_stickers(bot)
 

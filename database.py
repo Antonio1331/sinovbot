@@ -1,9 +1,9 @@
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from config import config
 from models import Base, BotSetting
 
-engine = create_async_engine(config.db_url, echo=False)
+connect_args = {"statement_cache_size": 0} if "postgresql" in config.db_url else {}
+engine = create_async_engine(config.db_url, echo=False, connect_args=connect_args)
 async_session = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
 
 DEFAULT_SETTINGS = {
